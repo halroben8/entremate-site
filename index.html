@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entremate — Small business. Made easier.</title>
-<meta name="description" content="Entremate is subscription software for small businesses: staff scheduling, inventory, point of sale, bookkeeping, and an owner dashboard, all under one sign-in.">
+<meta name="description" content="Entremate is subscription software for small businesses: staff scheduling, inventory, point of sale, bookkeeping, and an owner dashboard, all under one sign-in. Take one program or take them all — set up for you in Kingston, Ontario.">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <style>
   :root{
@@ -20,8 +20,13 @@
     --manager:#2f7fd0;
     --text:#f2f6fd;
     --muted:#b9c6de;
+    --ink:#12203c;
+    --ink-muted:#43536e;
+    --paper:#f6f8fc;
+    --paper-line:#d7e0ef;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
     background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);
@@ -29,171 +34,839 @@
     line-height:1.55;
     min-height:100vh;
   }
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  header{padding:56px 0 8px;text-align:center}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  a{color:var(--blue)}
+
+  /* Nav */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,15,34,.92);
+    border-bottom:1px solid var(--navy-line);
+    backdrop-filter:blur(6px);
+  }
+  .nav-in{
+    max-width:1020px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+  .nav-brand img{width:34px;height:34px;border-radius:8px}
+  .nav-brand span{font-weight:800;font-size:1.1rem;letter-spacing:-.3px}
+  .nav-links{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.cta{
+    background:var(--orange);color:#fff;font-weight:700;
+    padding:7px 14px;border-radius:999px;
+  }
+  .nav-links a.cta:hover{background:#e05f05;color:#fff}
+
+  /* Hero */
+  header{padding:64px 0 10px;text-align:center}
   .brand{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
   .brand img{width:84px;height:auto}
   .brand .name{font-size:3rem;font-weight:800;letter-spacing:-0.5px;line-height:1}
   .tagline{
-    margin-top:14px;
-    font-size:0.95rem;
-    letter-spacing:4px;
-    text-transform:uppercase;
-    color:var(--text);
+    margin-top:14px;font-size:0.95rem;letter-spacing:4px;
+    text-transform:uppercase;color:var(--text);
   }
   .tagline .rule{
     display:block;width:120px;height:3px;border-radius:2px;
     background:var(--orange);margin:12px auto 0;
   }
-  .intro{
-    max-width:720px;margin:34px auto 0;text-align:center;
-    color:var(--muted);font-size:1.08rem;
+  .lede{margin-top:30px;font-size:1.5rem;font-weight:700;line-height:1.3}
+  .intro{max-width:720px;margin:16px auto 0;color:var(--muted);font-size:1.08rem}
+  .hero-btns{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 22px;border-radius:999px;
+    font-weight:700;text-decoration:none;font-size:1rem;border:0;cursor:pointer;
   }
-  section{padding:38px 0 6px}
-  h2{font-size:1.35rem;font-weight:700;margin-bottom:8px}
-  section p.lead{color:var(--muted);max-width:760px}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-primary:hover{background:#e05f05}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--navy-line)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .hero-meta{margin-top:18px;color:var(--muted);font-size:.95rem}
+  .app-strip{
+    margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  }
+  .app-strip a{
+    display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);
+    background:var(--navy-card);border:1px solid var(--navy-line);
+    border-radius:999px;padding:6px 14px 6px 7px;font-size:.92rem;font-weight:600;
+  }
+  .app-strip a:hover{border-color:var(--muted)}
+  .app-strip img{width:26px;height:26px;border-radius:7px}
+
+  /* Sections */
+  section{padding:44px 0 6px}
+  h2{font-size:1.45rem;font-weight:700;margin-bottom:8px}
+  section p.lead{color:var(--muted);max-width:780px}
   .grid{
     display:grid;gap:16px;margin-top:20px;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
   }
   .card{
-    background:var(--navy-card);
-    border:1px solid var(--navy-line);
-    border-radius:14px;
-    padding:20px;
+    background:var(--navy-card);border:1px solid var(--navy-line);
+    border-radius:14px;padding:20px;
   }
-  .card .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .card .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
   .card img{width:52px;height:52px;border-radius:12px}
   .card h3{font-size:1.08rem;font-weight:700}
-  .card p{color:var(--muted);font-size:0.97rem}
+  .card .role{color:var(--muted);font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+  .card p{color:var(--muted);font-size:0.97rem;margin-top:8px}
+  .card ul{margin:12px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .card ul li{margin-top:3px}
+  .card .dl-link{display:inline-block;margin-top:14px;font-size:.93rem;font-weight:600;text-decoration:none}
+  .card .dl-link:hover{text-decoration:underline}
   .card.crew{border-top:4px solid var(--crew)}
   .card.stock{border-top:4px solid var(--teal)}
   .card.pos{border-top:4px solid var(--orange)}
   .card.books{border-top:4px solid var(--purple)}
   .card.manager{border-top:4px solid var(--manager)}
+  .note{margin-top:18px;color:var(--muted);max-width:780px}
   .fit{
-    background:var(--navy-card);
-    border:1px solid var(--navy-line);
-    border-radius:14px;
-    padding:22px;margin-top:20px;
+    background:var(--navy-card);border:1px solid var(--navy-line);
+    border-radius:14px;padding:22px;margin-top:20px;
   }
   .fit p{color:var(--muted)}
   .fit p + p{margin-top:10px}
+  .fit strong{color:var(--text)}
+
+  /* Connects flows */
+  .flows{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .flow{background:var(--navy-card);border:1px solid var(--navy-line);border-radius:14px;padding:20px}
+  .flow .step{color:var(--muted);font-weight:600}
+  .flow .arrow{color:var(--orange);font-weight:800;margin:6px 0}
+  .flow h3{font-size:1.05rem}
+  .flow p{color:var(--muted);font-size:.96rem;margin-top:6px}
+
+  /* Pricing (light panel) */
+  .pricing-panel{
+    background:var(--paper);color:var(--ink);
+    border-radius:18px;padding:28px 24px;margin-top:20px;
+  }
+  .pricing-panel h3{font-size:1.15rem}
+  .pricing-panel p{color:var(--ink-muted)}
+  .toggle-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .toggle{display:inline-flex;background:#e3eaf6;border-radius:999px;padding:4px}
+  .toggle button{
+    border:0;background:transparent;padding:8px 18px;border-radius:999px;
+    font-weight:700;font-size:.95rem;cursor:pointer;color:var(--ink-muted);
+  }
+  .toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .toggle-note{font-size:.93rem;color:var(--ink-muted)}
+  .pkg-grid{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .pkg{
+    background:#fff;border:1px solid var(--paper-line);border-radius:14px;
+    padding:22px;display:flex;flex-direction:column;
+  }
+  .pkg.featured{background:var(--navy);color:var(--text);border-color:var(--navy)}
+  .pkg.featured p,.pkg.featured li{color:var(--muted)}
+  .pkg .for{font-size:.95rem;color:var(--ink-muted)}
+  .pkg.featured .for{color:var(--muted)}
+  .pkg .price{font-size:2rem;font-weight:800;margin:10px 0 4px}
+  .pkg .price small{font-size:1rem;font-weight:600;color:var(--ink-muted)}
+  .pkg.featured .price small{color:var(--muted)}
+  .pkg ul{margin:12px 0 18px 18px;color:var(--ink-muted);font-size:.96rem}
+  .pkg ul li{margin-top:4px}
+  .pkg .buy{margin-top:auto}
+  .btn-buy{
+    width:100%;padding:12px;border-radius:10px;border:0;cursor:pointer;
+    background:var(--orange);color:#fff;font-weight:700;font-size:1rem;
+  }
+  .btn-buy:hover{background:#e05f05}
+  .pkg.featured .btn-buy{background:var(--orange)}
+  .picker{margin-top:30px}
+  .picker-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .picker-btn{
+    border:2px solid var(--paper-line);background:#fff;border-radius:12px;
+    padding:12px 16px;cursor:pointer;text-align:left;min-width:180px;flex:1;
+  }
+  .picker-btn .pname{font-weight:700;color:var(--ink);display:block}
+  .picker-btn .pdesc{font-size:.87rem;color:var(--ink-muted);display:block;margin-top:2px}
+  .picker-btn .pprice{font-size:.9rem;font-weight:700;color:var(--ink);display:block;margin-top:6px}
+  .picker-btn[aria-pressed="true"]{border-color:var(--orange);background:#fff5ec}
+  .picker-summary{margin-top:16px;font-weight:600;color:var(--ink)}
+  .picker .btn-buy{width:auto;padding:12px 26px;margin-top:12px}
+  .btn-buy:disabled{background:#b9c6de;cursor:not-allowed}
+  .fineprint{margin-top:26px;display:grid;gap:12px}
+  .fineprint p{font-size:.95rem;color:var(--ink-muted)}
+  .fineprint strong{color:var(--ink)}
+
+  /* Checkout panel */
+  .checkout{
+    display:none;margin-top:24px;background:#fff;border:2px solid var(--orange);
+    border-radius:14px;padding:22px;color:var(--ink);
+  }
+  .checkout.open{display:block}
+  .checkout .badge{
+    display:inline-block;background:#fff5ec;color:#b34a00;border:1px solid var(--orange);
+    font-weight:700;font-size:.85rem;padding:4px 10px;border-radius:999px;
+  }
+  .checkout .close-x{
+    float:right;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink-muted);
+  }
+  .checkout h3{margin-top:10px}
+  .checkout .mode-line{margin-top:4px}
+  .checkout-cols{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .checkout-box{background:var(--paper);border:1px solid var(--paper-line);border-radius:10px;padding:16px}
+  .checkout-box h4{margin-bottom:8px}
+  .checkout-box ul{margin-left:18px;color:var(--ink-muted);font-size:.95rem}
+  .checkout-box .total-big{font-size:1.5rem;font-weight:800;color:var(--ink)}
+  .secure-box{
+    margin-top:16px;background:#eef6ee;border:1px solid #bcd8bc;border-radius:10px;
+    padding:14px 16px;font-size:.95rem;color:var(--ink);
+  }
+  .checkout-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn-secondary{
+    padding:12px 22px;border-radius:10px;border:1px solid var(--paper-line);
+    background:#fff;font-weight:700;cursor:pointer;font-size:1rem;color:var(--ink);
+  }
+  .checkout .mock-line{margin-top:14px;font-size:.88rem;color:var(--ink-muted)}
+  .checkout .live-note{margin-top:10px;font-weight:600;color:#b34a00}
+
+  /* Downloads */
+  .dl-rows{margin-top:20px;display:grid;gap:12px}
+  .dl-row{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:var(--navy-card);border:1px solid var(--navy-line);
+    border-radius:14px;padding:16px 20px;scroll-margin-top:80px;
+  }
+  .dl-row img{width:48px;height:48px;border-radius:11px}
+  .dl-row .dl-text{flex:1;min-width:220px}
+  .dl-row h3{font-size:1.03rem}
+  .dl-row p{color:var(--muted);font-size:.95rem}
+  .btn-soon{
+    padding:10px 18px;border-radius:999px;border:1px solid var(--navy-line);
+    background:transparent;color:var(--muted);font-weight:700;font-size:.93rem;cursor:not-allowed;
+  }
+
+  /* FAQ */
+  .faq{margin-top:20px;display:grid;gap:10px}
+  details{
+    background:var(--navy-card);border:1px solid var(--navy-line);
+    border-radius:12px;padding:16px 20px;
+  }
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin-top:8px;font-size:.97rem}
+
+  /* Contact / footer */
+  .closing{text-align:center;max-width:760px;margin:0 auto}
+  .closing p{color:var(--muted);margin-top:12px}
   footer{
-    margin-top:52px;
-    border-top:1px solid var(--navy-line);
-    padding:24px 0 36px;
-    text-align:center;color:var(--muted);font-size:0.95rem;
+    margin-top:52px;border-top:1px solid var(--navy-line);
+    padding:24px 0 36px;text-align:center;color:var(--muted);font-size:0.95rem;
   }
   footer .foot-brand{color:var(--text);font-weight:700}
   @media (max-width:560px){
     .brand .name{font-size:2.2rem}
     .brand img{width:60px}
     header{padding-top:40px}
+    .lede{font-size:1.25rem}
   }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <img src="assets/logo.png" alt="Entremate logo">
-        <div class="name">Entremate</div>
-      </div>
-      <div class="tagline">Small business. Made easier.<span class="rule"></span></div>
-      <p class="intro">
-        Entremate is a set of software tools for small businesses, offered by
-        monthly subscription. Each program handles one part of running your
-        business, and the programs work together: one sign-in, one staff list,
-        and one customer list, shared across everything you use.
-      </p>
-    </header>
 
-    <section>
-      <h2>The programs</h2>
-      <p class="lead">
-        Every business is different, so each program is a separate module.
-        Switch on the ones you need, leave the rest off, and add more later —
-        your information carries over, and nothing needs to be set up twice.
-      </p>
-      <div class="grid">
-        <div class="card crew">
-          <div class="head">
-            <img src="assets/em-crewconnect.png" alt="EM CrewConnect icon">
-            <h3>EM CrewConnect</h3>
-          </div>
-          <p>Staff scheduling. Build the schedule, share shifts with your
-          team, and keep track of who is working and when.</p>
-        </div>
-        <div class="card stock">
-          <div class="head">
-            <img src="assets/em-stockroom.png" alt="EM Stockroom icon">
-            <h3>EM Stockroom</h3>
-          </div>
-          <p>Inventory. Keep track of what you have in stock, record counts
-          and write-offs, and see what needs reordering.</p>
-        </div>
-        <div class="card pos">
-          <div class="head">
-            <img src="assets/em-pos.png" alt="EM POS icon">
-            <h3>EM POS</h3>
-          </div>
-          <p>Point of sale. Ring up sales in your store, with each sale
-          recorded for your books and taken off your stock.</p>
-        </div>
-        <div class="card books">
-          <div class="head">
-            <img src="assets/em-books.png" alt="EM Books icon">
-            <h3>EM Books</h3>
-          </div>
-          <p>Bookkeeping. Invoices, expenses, and sales tax records, fed by
-          your sales and your team's hours.</p>
-        </div>
-        <div class="card manager">
-          <div class="head">
-            <img src="assets/em-manager.png" alt="EM Manager icon">
-            <h3>EM Manager</h3>
-          </div>
-          <p>Owner dashboard. A simple overview of sales, staffing, and
-          stock across your business, all in one place.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>How it fits together</h2>
-      <div class="fit">
-        <p>
-          All Entremate programs sit on one account. Your staff list and your
-          customer list are entered once and shared by every program you use,
-          so a sale at the till shows up in your books and comes off your
-          stock, and hours worked land where your bookkeeping expects them.
-        </p>
-        <p>
-          Start with a single program and add others as your business grows.
-          Modules are switched on for your account — there is nothing new to
-          install and no information to move.
-        </p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Website design</h2>
-      <div class="fit">
-        <p>
-          Entremate also designs websites for small businesses: a clear,
-          professional site for your business, built for you and looked after
-          for you. Online bookings and orders from your website can feed
-          straight into your Entremate customer records.
-        </p>
-      </div>
-    </section>
-
-    <footer>
-      <div class="foot-brand">Entremate</div>
-      <div>Kingston, Ontario</div>
-      <div>&copy; 2026 Entremate</div>
-    </footer>
+<nav>
+  <div class="nav-in">
+    <a class="nav-brand" href="#top"><img src="assets/logo.png" alt="Entremate logo"><span>Entremate</span></a>
+    <div class="nav-links">
+      <a href="#apps">The apps</a>
+      <a href="#connects">How it connects</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#extras">Extras</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="#contact">Start a conversation</a>
+    </div>
   </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header>
+    <div class="brand">
+      <img src="assets/logo.png" alt="Entremate logo">
+      <div class="name">Entremate</div>
+    </div>
+    <div class="tagline">Small business. Made easier.<span class="rule"></span></div>
+    <p class="lede">You started a business. We've got the tools to run it.</p>
+    <p class="intro">
+      Five simple programs — your crew, your stock, your counter, your books,
+      and the whole picture — that talk to each other, so you enter things once
+      and the paperwork does itself. Take one, or take them all.
+    </p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#apps">Meet the five apps</a>
+      <a class="btn btn-ghost" href="#pricing">See pricing</a>
+    </div>
+    <p class="hero-meta">One sign-in &middot; Shared staff &amp; customer lists &middot; Set up for you in Kingston, Ontario</p>
+    <div class="app-strip">
+      <a href="#dl-crewconnect"><img src="assets/em-crewconnect.png" alt="">EM CrewConnect</a>
+      <a href="#dl-stockroom"><img src="assets/em-stockroom.png" alt="">EM Stockroom</a>
+      <a href="#dl-pos"><img src="assets/em-pos.png" alt="">EM POS</a>
+      <a href="#dl-books"><img src="assets/em-books.png" alt="">EM Books</a>
+      <a href="#dl-manager"><img src="assets/em-manager.png" alt="">EM Manager</a>
+    </div>
+  </header>
+
+  <section id="apps">
+    <h2>Five programs. One business.</h2>
+    <p class="lead">
+      Every business is different, so each program is a separate module that
+      stands on its own. Switch on the ones you need, leave the rest off, and
+      add more later. Together they share one sign-in, one staff list, and one
+      customer list — so nothing gets typed twice.
+    </p>
+    <div class="grid">
+      <div class="card crew">
+        <div class="head">
+          <img src="assets/em-crewconnect.png" alt="EM CrewConnect icon">
+          <div><h3>EM CrewConnect</h3><div class="role">Your people</div></div>
+        </div>
+        <p>Who's working, who's off, who swapped — no group-text archaeology.
+        Everyone sees the same schedule, and changes reach the whole team at once.</p>
+        <ul>
+          <li>Scheduling &amp; shift swaps</li>
+          <li>Clock-ins &amp; clock-outs</li>
+          <li>Team communication</li>
+          <li>Documents in one place</li>
+        </ul>
+        <a class="dl-link" href="#dl-crewconnect">Download EM CrewConnect &darr;</a>
+      </div>
+      <div class="card stock">
+        <div class="head">
+          <img src="assets/em-stockroom.png" alt="EM Stockroom icon">
+          <div><h3>EM Stockroom</h3><div class="role">Your stock</div></div>
+        </div>
+        <p>Know what's on the shelf, what's running low, and what went out —
+        and when. No more counting in your head.</p>
+        <ul>
+          <li>Inventory &amp; stock counts</li>
+          <li>Write-offs &amp; adjustments</li>
+          <li>Low-stock warnings</li>
+          <li>Product reference</li>
+        </ul>
+        <a class="dl-link" href="#dl-stockroom">Get EM Stockroom &darr;</a>
+      </div>
+      <div class="card pos">
+        <div class="head">
+          <img src="assets/em-pos.png" alt="EM POS icon">
+          <div><h3>EM POS</h3><div class="role">Your counter</div></div>
+        </div>
+        <p>A proper point of sale that's fast at the counter — and every sale
+        feeds your books and your stock automatically.</p>
+        <ul>
+          <li>Card readers &amp; Tap to Pay</li>
+          <li>Stripe Terminal payments</li>
+          <li>Receipts &amp; cash drawer</li>
+          <li>Sales recorded everywhere they belong</li>
+        </ul>
+        <a class="dl-link" href="#dl-pos">Download EM POS &darr;</a>
+      </div>
+      <div class="card books">
+        <div class="head">
+          <img src="assets/em-books.png" alt="EM Books icon">
+          <div><h3>EM Books</h3><div class="role">Your money</div></div>
+        </div>
+        <p>Bookkeeping that's fed by the work itself. Hours flow in from
+        CrewConnect, sales flow in from the POS, HST is tracked as you go —
+        and year-end comes out clean for your accountant.</p>
+        <ul>
+          <li>Bookkeeping &amp; invoicing</li>
+          <li>Payroll hours, ready to run</li>
+          <li>HST tracked as you go</li>
+          <li>Clean year-end reports</li>
+        </ul>
+        <a class="dl-link" href="#dl-books">Download EM Books &darr;</a>
+      </div>
+      <div class="card manager">
+        <div class="head">
+          <img src="assets/em-manager.png" alt="EM Manager icon">
+          <div><h3>EM Manager</h3><div class="role">Your whole business, at a glance</div></div>
+        </div>
+        <p>No new information to enter — Manager simply shows you what the
+        other programs already know. Sales, hours, stock, and what's on
+        tomorrow, in about thirty seconds.</p>
+        <ul>
+          <li>The owner's overview of everything</li>
+          <li>Check in from your phone, from your couch</li>
+          <li>Included free with any two or more programs</li>
+        </ul>
+        <a class="dl-link" href="#dl-manager">Download EM Manager &darr;</a>
+      </div>
+    </div>
+    <p class="note">
+      Start with the one that solves your worst headache. Add the next piece
+      whenever you're ready — it switches on and starts working with the data
+      you already have. Nothing to reinstall, nothing to re-enter.
+    </p>
+  </section>
+
+  <section id="connects">
+    <h2>How it connects — that's the point.</h2>
+    <p class="lead">
+      Most small businesses run on a till that doesn't know the schedule, a
+      schedule that doesn't know payroll, books that get rebuilt at year-end,
+      and stock that lives in somebody's head. Every gap between those things
+      is time spent re-typing, re-counting, and fixing. Entremate closes the gaps.
+    </p>
+    <div class="flows">
+      <div class="flow">
+        <div class="step">Staff clock in</div>
+        <div class="arrow">&darr;</div>
+        <h3>The hours are in payroll</h3>
+        <p>Your staff sign in with EM CrewConnect. Those hours are already in
+        EM Books, ready for payroll. No timesheets to chase, no hours to re-enter.</p>
+      </div>
+      <div class="flow">
+        <div class="step">You make a sale</div>
+        <div class="arrow">&darr;</div>
+        <h3>It's in the books, and off your stock</h3>
+        <p>A sale at EM POS is recorded in EM Books and taken off your count
+        in EM Stockroom, in the same moment. Your books and your shelves agree,
+        because they're looking at the same sale.</p>
+      </div>
+      <div class="flow">
+        <div class="step">A customer books online</div>
+        <div class="arrow">&darr;</div>
+        <h3>They're reminded, so they show up</h3>
+        <p>A booking, reservation, or order-ahead from your website lands on
+        that customer's record — and they get reminded automatically, so they
+        actually show up.</p>
+      </div>
+      <div class="flow">
+        <div class="step">Everything, all day</div>
+        <div class="arrow">&darr;</div>
+        <h3>One view, in EM Manager</h3>
+        <p>You close, check one dashboard from your phone — sales, hours,
+        what's booked tomorrow — and go home. The business ran today. It
+        didn't run you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup">
+    <h2>Set up for you. Then it mostly runs itself.</h2>
+    <div class="fit">
+      <p>
+        This is not software you're handed and wished luck with. The team
+        works with you to customise the software and the experience to your
+        business — your products, your prices, your staff, your way of
+        working — and trains your team in your shop. The one step only you
+        can do is the payment provider's short identity and bank check,
+        required by law: a few minutes, with us beside you.
+      </p>
+      <p>
+        <strong>When something breaks, you call me — not a 1-800 number.</strong>
+        Support is a local person in Kingston who knows your shop — not a
+        ticket number, not a phone tree.
+      </p>
+      <p>
+        Payment account &amp; hardware set up &middot; Products, prices &amp;
+        staff loaded for you &middot; Training in your shop, for your team.
+      </p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Take what you need. Pay for what you use.</h2>
+    <p class="lead">
+      You only pay for what you actually use — and when you hire your first
+      employee or outgrow a package, we switch the next piece on. Nothing to
+      reinstall, your data's already there.
+    </p>
+
+    <div class="pricing-panel">
+      <div class="toggle-row">
+        <div class="toggle" role="group" aria-label="Pricing mode">
+          <button type="button" id="modeStd" aria-pressed="true">Standard</button>
+          <button type="button" id="modeFnd" aria-pressed="false">Founding</button>
+        </div>
+        <span class="toggle-note" id="modeNote">Standard pricing. Founding pricing — for our first five clients, locked for a year — is one tap away.</span>
+      </div>
+
+      <div class="pkg-grid">
+        <div class="pkg">
+          <h3>Solo</h3>
+          <p class="for">For owners working on their own.</p>
+          <div class="price">$<span class="pkg-amt" data-std="99" data-fnd="79">99</span><small> / month</small></div>
+          <ul>
+            <li>EM POS — take payments at the counter</li>
+            <li>EM Books — every sale lands in your books</li>
+            <li>No staff to schedule? No CrewConnect on your bill</li>
+          </ul>
+          <div class="buy">
+            <button type="button" class="btn-buy" data-plan="Solo" data-std="99" data-fnd="79" data-items="EM POS|EM Books">Buy Solo — get started</button>
+          </div>
+        </div>
+
+        <div class="pkg featured">
+          <h3>Full suite</h3>
+          <p class="for">Everything, connected, for the whole business.</p>
+          <div class="price">$<span class="pkg-amt" data-std="199" data-fnd="149">199</span><small> / month</small></div>
+          <ul>
+            <li>All five programs, one sign-in</li>
+            <li>EM CrewConnect, EM Stockroom, EM POS, EM Books</li>
+            <li>EM Manager included</li>
+            <li>Everything feeds everything else</li>
+          </ul>
+          <div class="buy">
+            <button type="button" class="btn-buy" data-plan="Full suite" data-std="199" data-fnd="149" data-items="EM CrewConnect|EM Stockroom|EM POS|EM Books|EM Manager — included">Buy Full suite — get started</button>
+          </div>
+        </div>
+
+        <div class="pkg">
+          <h3>Growing</h3>
+          <p class="for">For a small team that's picking up speed.</p>
+          <div class="price">$<span class="pkg-amt" data-std="169" data-fnd="129">169</span><small> / month</small></div>
+          <ul>
+            <li>EM POS + EM Books + EM Stockroom</li>
+            <li>EM Manager included free</li>
+            <li>Add EM CrewConnect anytime — it switches on</li>
+          </ul>
+          <div class="buy">
+            <button type="button" class="btn-buy" data-plan="Growing" data-std="169" data-fnd="129" data-items="EM POS|EM Books|EM Stockroom|EM Manager — included free">Buy Growing — get started</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="picker">
+        <h3>À la carte — $39 / month each</h3>
+        <p>Any single program, on its own, is $39 a month. Pick just the ones
+        you want below — EM Manager is included free when you take any two or
+        more other programs.</p>
+        <p style="margin-top:10px"><strong>Pick your programs — tap to add or remove</strong></p>
+        <div class="picker-btns" id="pickerBtns">
+          <button type="button" class="picker-btn" data-name="EM CrewConnect" aria-pressed="false">
+            <span class="pname">EM CrewConnect</span>
+            <span class="pdesc">Your people — scheduling &amp; clock-ins</span>
+            <span class="pprice">$39 / mo</span>
+          </button>
+          <button type="button" class="picker-btn" data-name="EM Stockroom" aria-pressed="false">
+            <span class="pname">EM Stockroom</span>
+            <span class="pdesc">Your stock — inventory &amp; counts</span>
+            <span class="pprice">$39 / mo</span>
+          </button>
+          <button type="button" class="picker-btn" data-name="EM POS" aria-pressed="false">
+            <span class="pname">EM POS</span>
+            <span class="pdesc">Your counter — point of sale</span>
+            <span class="pprice">$39 / mo</span>
+          </button>
+          <button type="button" class="picker-btn" data-name="EM Books" aria-pressed="false">
+            <span class="pname">EM Books</span>
+            <span class="pdesc">Your money — books &amp; payroll hours</span>
+            <span class="pprice">$39 / mo</span>
+          </button>
+          <button type="button" class="picker-btn" data-name="EM Manager" data-manager="1" aria-pressed="false">
+            <span class="pname">EM Manager</span>
+            <span class="pdesc">Your overview — free with 2+ other programs</span>
+            <span class="pprice">$39 / mo</span>
+          </button>
+        </div>
+        <p class="picker-summary" id="pickerSummary">No programs selected yet — pick one or more above to see your total.</p>
+        <button type="button" class="btn-buy" id="pickerBuy" disabled>Buy à la carte — get started</button>
+      </div>
+
+      <div class="checkout" id="checkoutPanel" aria-live="polite">
+        <span class="badge">Preview — no payment taken</span>
+        <button type="button" class="close-x" id="checkoutClose" aria-label="Close">&times;</button>
+        <h3 id="checkoutTitle">Review your plan</h3>
+        <p class="mode-line" id="checkoutMode"></p>
+        <div class="checkout-cols">
+          <div class="checkout-box">
+            <h4>What you chose</h4>
+            <ul id="checkoutItems"></ul>
+          </div>
+          <div class="checkout-box">
+            <h4>Your total</h4>
+            <div class="total-big" id="checkoutTotal">Monthly $0 / month</div>
+            <p style="margin-top:8px">Billed monthly. Card processing is separate, at the payment provider's standard rates, and settles straight to your own bank account.</p>
+          </div>
+        </div>
+        <div class="secure-box">
+          Payment is handled securely — your card details go straight to our payment provider and never touch Entremate. Once you subscribe, your account and the modules you chose are set up automatically, ready for us to finish your in-shop setup and training.
+        </div>
+        <div class="checkout-actions">
+          <button type="button" class="btn-buy" id="checkoutContinue" style="width:auto;padding:12px 26px">Continue to secure checkout</button>
+          <button type="button" class="btn-secondary" id="checkoutChange">Change my selection</button>
+        </div>
+        <p class="live-note" id="checkoutNote" style="display:none">Secure checkout will open right here once it's connected — this preview doesn't collect card details or take a payment.</p>
+        <p class="mock-line">This checkout step is a design preview of how buying on this site will work. No card details are collected on this page and no payment is taken — secure checkout opens here once it's connected.</p>
+      </div>
+
+      <div class="fineprint">
+        <p><strong>Why a package, if à la carte is $39?</strong> À la carte is one program, running on its own. A package is the connected set — one sign-in, shared staff and customer lists, EM Manager, and done-for-you setup, training, and local support included. The connection is the product.</p>
+        <p><strong>The hot dog stand test:</strong> run a stand on your own, with no staff to schedule? Skip CrewConnect entirely — take Solo, just the POS and the Books. The day you hire help, CrewConnect switches on and the hours flow into the Books you're already using. Your package grows when your business does.</p>
+        <p>Package prices are software, with your own hardware. Renting the counter hardware — tablet, receipt printer, cash drawer, and card reader — is <strong>+$50/month</strong>, and only when EM POS is part of your package. So the full suite, all-in with rented hardware, is $249/month standard, $199/month founding.</p>
+        <p>Card processing is separate, paid directly to the payment provider at their standard rates. Your sales settle straight to your own bank account. We never touch your money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <h2>Download your programs</h2>
+    <p class="lead">
+      Downloads are for Entremate customers. Once you've subscribed, sign in
+      with your Entremate account and the programs you chose are switched on
+      automatically — no licence keys, no activation codes. Grab just the
+      ones you have.
+    </p>
+    <div class="dl-rows">
+      <div class="dl-row" id="dl-crewconnect">
+        <img src="assets/em-crewconnect.png" alt="EM CrewConnect icon">
+        <div class="dl-text">
+          <h3>EM CrewConnect</h3>
+          <p>Your people — scheduling, clock-ins, and team communication.</p>
+        </div>
+        <button type="button" class="btn-soon" disabled>Coming soon</button>
+      </div>
+      <div class="dl-row" id="dl-stockroom">
+        <img src="assets/em-stockroom.png" alt="EM Stockroom icon">
+        <div class="dl-text">
+          <h3>EM Stockroom</h3>
+          <p>Your stock — inventory and counts. Stockroom runs in your web browser, so there's nothing to install.</p>
+        </div>
+        <button type="button" class="btn-soon" disabled>Open in browser — coming soon</button>
+      </div>
+      <div class="dl-row" id="dl-pos">
+        <img src="assets/em-pos.png" alt="EM POS icon">
+        <div class="dl-text">
+          <h3>EM POS</h3>
+          <p>Your counter — point of sale, card readers, and receipts.</p>
+        </div>
+        <button type="button" class="btn-soon" disabled>Coming soon</button>
+      </div>
+      <div class="dl-row" id="dl-books">
+        <img src="assets/em-books.png" alt="EM Books icon">
+        <div class="dl-text">
+          <h3>EM Books</h3>
+          <p>Your money — bookkeeping, payroll hours, and HST as you go.</p>
+        </div>
+        <button type="button" class="btn-soon" disabled>Coming soon</button>
+      </div>
+      <div class="dl-row" id="dl-manager">
+        <img src="assets/em-manager.png" alt="EM Manager icon">
+        <div class="dl-text">
+          <h3>EM Manager</h3>
+          <p>Your whole business, at a glance — the owner's overview.</p>
+        </div>
+        <button type="button" class="btn-soon" disabled>Coming soon</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="extras">
+    <h2>The customer-facing extras</h2>
+    <p class="lead">
+      The five programs run your business. These two optional extras face
+      your customers — add either one whenever you're ready.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Your website</h3>
+        <div class="role">The front door</div>
+        <p>A clear, professional site for your business, built for you and
+        looked after for you. Bookings, reservations, and order-ahead from
+        your website feed straight into your Entremate customer records — no
+        copying details out of emails, no missed messages.</p>
+      </div>
+      <div class="card">
+        <h3>Your customer app</h3>
+        <div class="role">Ordering + loyalty points</div>
+        <p>Your own customers order ahead, pay by card, and earn loyalty
+        points with you. Orders land in your system like any other sale —
+        recorded, and taken off your stock.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Fair questions.</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I need all five programs?</summary>
+        <p>No — most businesses don't, and you shouldn't pay for ones you won't open. Take any single program à la carte for $39/month, or a package. Because the programs share the same sign-in and lists, adding one later is a switch-on, not a new system, and it starts working with the data you already have.</p>
+      </details>
+      <details>
+        <summary>What does setup actually involve for me?</summary>
+        <p>Almost nothing. We handle the payment account, hardware, products and prices, staff list, and training. You do one short identity and bank confirmation the payment provider requires by law — a few minutes, guided.</p>
+      </details>
+      <details>
+        <summary>Who owns my data and my money?</summary>
+        <p>You do. Sales settle directly to your own payment account and bank — we never hold your money. Your customer list, your products, and your records belong to your business, and they go with you if you ever leave.</p>
+      </details>
+      <details>
+        <summary>What if it doesn't work for my business?</summary>
+        <p>Then you leave. The commitment is short on purpose. Your customer list, your products, and your records are yours — we'll help you take them with you. We'd rather earn the renewal than lock in the contract.</p>
+      </details>
+      <details>
+        <summary>You're new. Why should I trust you with my business systems?</summary>
+        <p>Fair question, and it's exactly why the founding offer is built the way it is: a lower price locked for a year, a short commitment, and everything set up and working in your shop before you're asked to judge it. We're a Kingston business, not a call centre — if something isn't right, you know where to find us, and we come to you.</p>
+      </details>
+      <details>
+        <summary>What happens if the printer or reader breaks?</summary>
+        <p>On the all-in plan, the hardware is ours — if it fails in normal use, we replace it. On your own hardware, we'll help you get it sorted and get you taking payments in the meantime, including tap-to-pay on a phone.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="closing">
+      <h2>Your business, running the way you pictured it.</h2>
+      <p>Clean schedule. Clean books. Stock you can trust. Customers who show up. And evenings that belong to you again.</p>
+      <p>Start with a free, no-pressure look at how you run things now. We'll show you exactly what would change — and what it would cost — before you decide anything.</p>
+      <p style="margin-top:16px"><strong style="color:var(--text)">Entremate &middot; Kingston, Ontario</strong></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-brand">Entremate — Small business. Made easier.</div>
+    <div>Locally owned &middot; Kingston, Ontario</div>
+    <div>&copy; 2026 Entremate</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var PRICE = 39;
+  var mode = 'std';
+  var modeStd = document.getElementById('modeStd');
+  var modeFnd = document.getElementById('modeFnd');
+  var modeNote = document.getElementById('modeNote');
+  var NOTES = {
+    std: 'Standard pricing. Founding pricing — for our first five clients, locked for a year — is one tap away.',
+    fnd: 'Founding pricing — for our first five clients only, locked for a year, in exchange for honest feedback and, if we\u2019ve earned it, a testimonial.'
+  };
+
+  function setMode(m){
+    mode = m;
+    modeStd.setAttribute('aria-pressed', m === 'std' ? 'true' : 'false');
+    modeFnd.setAttribute('aria-pressed', m === 'fnd' ? 'true' : 'false');
+    modeNote.textContent = NOTES[m];
+    var amts = document.querySelectorAll('.pkg-amt');
+    for (var i = 0; i < amts.length; i++){
+      amts[i].textContent = amts[i].getAttribute('data-' + m);
+    }
+  }
+  modeStd.addEventListener('click', function(){ setMode('std'); });
+  modeFnd.addEventListener('click', function(){ setMode('fnd'); });
+
+  /* Picker */
+  var selected = {}; // name -> true
+  var pickerBtns = document.querySelectorAll('.picker-btn');
+  var summary = document.getElementById('pickerSummary');
+  var pickerBuy = document.getElementById('pickerBuy');
+
+  function pickerState(){
+    var names = Object.keys(selected);
+    var others = names.filter(function(n){ return n !== 'EM Manager'; });
+    var managerFree = !!selected['EM Manager'] && others.length >= 2;
+    var paid = others.length + (selected['EM Manager'] && !managerFree ? 1 : 0);
+    return { names: names, others: others, managerFree: managerFree, total: paid * PRICE };
+  }
+
+  function refreshPicker(){
+    for (var i = 0; i < pickerBtns.length; i++){
+      var b = pickerBtns[i];
+      var name = b.getAttribute('data-name');
+      var on = !!selected[name];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var priceEl = b.querySelector('.pprice');
+      if (name === 'EM Manager' && on && pickerState().managerFree){
+        priceEl.textContent = 'Included free';
+      } else {
+        priceEl.textContent = '$39 / mo';
+      }
+    }
+    var st = pickerState();
+    if (st.names.length === 0){
+      summary.textContent = 'No programs selected yet — pick one or more above to see your total.';
+      pickerBuy.disabled = true;
+    } else {
+      var label = st.names.length + (st.names.length === 1 ? ' program' : ' programs') +
+        ' — $' + st.total + ' / month — ' + st.names.join(', ') +
+        (st.managerFree ? ' (EM Manager included free)' : '');
+      summary.textContent = label;
+      pickerBuy.disabled = false;
+    }
+  }
+
+  for (var j = 0; j < pickerBtns.length; j++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var name = btn.getAttribute('data-name');
+        if (selected[name]){ delete selected[name]; } else { selected[name] = true; }
+        refreshPicker();
+      });
+    })(pickerBtns[j]);
+  }
+
+  /* Checkout panel */
+  var panel = document.getElementById('checkoutPanel');
+  var cTitle = document.getElementById('checkoutTitle');
+  var cMode = document.getElementById('checkoutMode');
+  var cItems = document.getElementById('checkoutItems');
+  var cTotal = document.getElementById('checkoutTotal');
+  var cNote = document.getElementById('checkoutNote');
+
+  function openCheckout(title, items, total){
+    cTitle.textContent = title + ' — review & checkout';
+    if (mode === 'fnd'){
+      cMode.innerHTML = '<strong>Founding pricing</strong> — locked for a year for our first five clients.';
+    } else {
+      cMode.innerHTML = '<strong>Standard pricing</strong> — switch to Founding above and this total updates too.';
+    }
+    cItems.innerHTML = '';
+    items.forEach(function(it){
+      var li = document.createElement('li');
+      li.textContent = it.text + ' — ' + it.note;
+      cItems.appendChild(li);
+    });
+    cTotal.textContent = 'Monthly $' + total + ' / month';
+    cNote.style.display = 'none';
+    panel.classList.add('open');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  var buyBtns = document.querySelectorAll('.pkg .btn-buy');
+  for (var k = 0; k < buyBtns.length; k++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var total = parseInt(btn.getAttribute('data-' + mode), 10);
+        var items = btn.getAttribute('data-items').split('|').map(function(raw){
+          var note = 'Part of package';
+          if (raw.indexOf('included free') !== -1){ note = 'Included free'; }
+          else if (raw.indexOf('included') !== -1){ note = 'Included'; }
+          return { text: raw, note: note };
+        });
+        openCheckout(btn.getAttribute('data-plan'), items, total);
+      });
+    })(buyBtns[k]);
+  }
+
+  pickerBuy.addEventListener('click', function(){
+    var st = pickerState();
+    if (st.names.length === 0) return;
+    var items = st.names.map(function(n){
+      if (n === 'EM Manager' && st.managerFree) return { text: n, note: 'Included free' };
+      return { text: n, note: '$39 / mo' };
+    });
+    openCheckout('À la carte', items, st.total);
+  });
+
+  document.getElementById('checkoutClose').addEventListener('click', function(){
+    panel.classList.remove('open');
+  });
+  document.getElementById('checkoutChange').addEventListener('click', function(){
+    panel.classList.remove('open');
+    document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('checkoutContinue').addEventListener('click', function(){
+    cNote.style.display = 'block';
+  });
+
+  refreshPicker();
+})();
+</script>
 </body>
 </html>
