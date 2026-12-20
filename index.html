@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entremate — Small business. Made easier.</title>
+<meta name="description" content="Entremate is subscription software for small businesses: staff scheduling, inventory, point of sale, bookkeeping, and an owner dashboard, all under one sign-in.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<style>
+  :root{
+    --navy:#0a1730;
+    --navy-deep:#060f22;
+    --navy-card:#101f42;
+    --navy-line:#22386b;
+    --blue:#1e9bf0;
+    --crew:#2f7fd0;
+    --teal:#0aa79c;
+    --orange:#f97316;
+    --purple:#7a5af8;
+    --manager:#2f7fd0;
+    --text:#f2f6fd;
+    --muted:#b9c6de;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);
+    color:var(--text);
+    line-height:1.55;
+    min-height:100vh;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 8px;text-align:center}
+  .brand{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+  .brand img{width:84px;height:auto}
+  .brand .name{font-size:3rem;font-weight:800;letter-spacing:-0.5px;line-height:1}
+  .tagline{
+    margin-top:14px;
+    font-size:0.95rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--text);
+  }
+  .tagline .rule{
+    display:block;width:120px;height:3px;border-radius:2px;
+    background:var(--orange);margin:12px auto 0;
+  }
+  .intro{
+    max-width:720px;margin:34px auto 0;text-align:center;
+    color:var(--muted);font-size:1.08rem;
+  }
+  section{padding:38px 0 6px}
+  h2{font-size:1.35rem;font-weight:700;margin-bottom:8px}
+  section p.lead{color:var(--muted);max-width:760px}
+  .grid{
+    display:grid;gap:16px;margin-top:20px;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  }
+  .card{
+    background:var(--navy-card);
+    border:1px solid var(--navy-line);
+    border-radius:14px;
+    padding:20px;
+  }
+  .card .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .card img{width:52px;height:52px;border-radius:12px}
+  .card h3{font-size:1.08rem;font-weight:700}
+  .card p{color:var(--muted);font-size:0.97rem}
+  .card.crew{border-top:4px solid var(--crew)}
+  .card.stock{border-top:4px solid var(--teal)}
+  .card.pos{border-top:4px solid var(--orange)}
+  .card.books{border-top:4px solid var(--purple)}
+  .card.manager{border-top:4px solid var(--manager)}
+  .fit{
+    background:var(--navy-card);
+    border:1px solid var(--navy-line);
+    border-radius:14px;
+    padding:22px;margin-top:20px;
+  }
+  .fit p{color:var(--muted)}
+  .fit p + p{margin-top:10px}
+  footer{
+    margin-top:52px;
+    border-top:1px solid var(--navy-line);
+    padding:24px 0 36px;
+    text-align:center;color:var(--muted);font-size:0.95rem;
+  }
+  footer .foot-brand{color:var(--text);font-weight:700}
+  @media (max-width:560px){
+    .brand .name{font-size:2.2rem}
+    .brand img{width:60px}
+    header{padding-top:40px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/logo.png" alt="Entremate logo">
+        <div class="name">Entremate</div>
+      </div>
+      <div class="tagline">Small business. Made easier.<span class="rule"></span></div>
+      <p class="intro">
+        Entremate is a set of software tools for small businesses, offered by
+        monthly subscription. Each program handles one part of running your
+        business, and the programs work together: one sign-in, one staff list,
+        and one customer list, shared across everything you use.
+      </p>
+    </header>
+
+    <section>
+      <h2>The programs</h2>
+      <p class="lead">
+        Every business is different, so each program is a separate module.
+        Switch on the ones you need, leave the rest off, and add more later —
+        your information carries over, and nothing needs to be set up twice.
+      </p>
+      <div class="grid">
+        <div class="card crew">
+          <div class="head">
+            <img src="assets/em-crewconnect.png" alt="EM CrewConnect icon">
+            <h3>EM CrewConnect</h3>
+          </div>
+          <p>Staff scheduling. Build the schedule, share shifts with your
+          team, and keep track of who is working and when.</p>
+        </div>
+        <div class="card stock">
+          <div class="head">
+            <img src="assets/em-stockroom.png" alt="EM Stockroom icon">
+            <h3>EM Stockroom</h3>
+          </div>
+          <p>Inventory. Keep track of what you have in stock, record counts
+          and write-offs, and see what needs reordering.</p>
+        </div>
+        <div class="card pos">
+          <div class="head">
+            <img src="assets/em-pos.png" alt="EM POS icon">
+            <h3>EM POS</h3>
+          </div>
+          <p>Point of sale. Ring up sales in your store, with each sale
+          recorded for your books and taken off your stock.</p>
+        </div>
+        <div class="card books">
+          <div class="head">
+            <img src="assets/em-books.png" alt="EM Books icon">
+            <h3>EM Books</h3>
+          </div>
+          <p>Bookkeeping. Invoices, expenses, and sales tax records, fed by
+          your sales and your team's hours.</p>
+        </div>
+        <div class="card manager">
+          <div class="head">
+            <img src="assets/em-manager.png" alt="EM Manager icon">
+            <h3>EM Manager</h3>
+          </div>
+          <p>Owner dashboard. A simple overview of sales, staffing, and
+          stock across your business, all in one place.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it fits together</h2>
+      <div class="fit">
+        <p>
+          All Entremate programs sit on one account. Your staff list and your
+          customer list are entered once and shared by every program you use,
+          so a sale at the till shows up in your books and comes off your
+          stock, and hours worked land where your bookkeeping expects them.
+        </p>
+        <p>
+          Start with a single program and add others as your business grows.
+          Modules are switched on for your account — there is nothing new to
+          install and no information to move.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Website design</h2>
+      <div class="fit">
+        <p>
+          Entremate also designs websites for small businesses: a clear,
+          professional site for your business, built for you and looked after
+          for you. Online bookings and orders from your website can feed
+          straight into your Entremate customer records.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-brand">Entremate</div>
+      <div>Kingston, Ontario</div>
+      <div>&copy; 2026 Entremate</div>
+    </footer>
+  </div>
+</body>
+</html>
