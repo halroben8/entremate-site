@@ -60,12 +60,25 @@
   .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
   .nav-brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 4px 12px rgba(2,6,18,.4)}
   .nav-brand span{font-weight:800;font-size:1.12rem;letter-spacing:-.3px}
-  .nav-links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;align-items:center}
-  .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .15s ease}
-  .nav-links a:hover{color:var(--text)}
+  .nav-toggle{
+    margin-left:auto;display:flex;flex-direction:column;justify-content:center;gap:5px;
+    background:rgba(255,255,255,.04);border:1px solid var(--navy-line);border-radius:10px;
+    padding:11px 12px;cursor:pointer;
+  }
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+  nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  nav.open .nav-toggle span:nth-child(2){opacity:0}
+  nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-links{display:none;flex-basis:100%;flex-direction:column;gap:2px;padding:10px 0 6px}
+  nav.open .nav-links{display:flex}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;font-size:1rem;padding:10px 12px;border-radius:10px;
+    transition:color .15s ease,background .15s ease;
+  }
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
   .nav-links a.cta{
-    background:linear-gradient(180deg,#ff8b3d,var(--orange));color:#fff;font-weight:700;
-    padding:8px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(249,115,22,.35);
+    background:linear-gradient(180deg,#ff8b3d,var(--orange));color:#fff;font-weight:700;text-align:center;
+    padding:12px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(249,115,22,.35);margin-bottom:8px;
   }
   .nav-links a.cta:hover{background:linear-gradient(180deg,#f97f27,#e05f05);color:#fff}
 
@@ -351,17 +364,20 @@
 </head>
 <body>
 
-<nav>
+<nav id="siteNav">
   <div class="nav-in">
     <a class="nav-brand" href="#top"><img src="assets/logo.png" alt="Entremate logo"><span>Entremate</span></a>
-    <div class="nav-links">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a class="cta" href="#contact">Start a conversation</a>
       <a href="#apps">The apps</a>
       <a href="#connects">How it connects</a>
       <a href="#pricing">Pricing</a>
       <a href="#downloads">Downloads</a>
       <a href="#extras">Extras</a>
       <a href="#faq">FAQ</a>
-      <a class="cta" href="#contact">Start a conversation</a>
     </div>
   </div>
 </nav>
@@ -836,6 +852,24 @@
   </footer>
 </div>
 
+<script>
+(function(){
+  var nav = document.getElementById('siteNav');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function(){
+    setOpen(!nav.classList.contains('open'));
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.tagName === 'A'){ setOpen(false); }
+  });
+})();
+</script>
 <script>
 (function(){
   var PRICE = 39;
