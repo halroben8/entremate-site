@@ -223,6 +223,17 @@
   }
   .toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
   .toggle-note{font-size:.93rem;color:var(--ink-muted)}
+  .founding-counter{
+    margin-top:14px;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;
+    background:#fff5ec;border:1px solid var(--orange);border-radius:14px;
+    padding:12px 16px;
+  }
+  .founding-counter .fc-text{font-weight:700;color:var(--ink);font-size:1rem}
+  .founding-counter .fc-text strong{color:#b34a00}
+  .founding-counter .fc-sub{font-size:.9rem;color:var(--ink-muted)}
+  .fc-slots{display:flex;gap:6px;margin-left:auto}
+  .fc-slot{width:14px;height:14px;border-radius:50%;border:2px solid var(--orange);background:transparent}
+  .fc-slot.taken{background:var(--orange)}
   .pkg-grid{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
   .pkg{
     background:#fff;border:1px solid var(--paper-line);border-radius:16px;
@@ -603,7 +614,13 @@
           <button type="button" id="modeStd" aria-pressed="true">Standard</button>
           <button type="button" id="modeFnd" aria-pressed="false">Founding</button>
         </div>
-        <span class="toggle-note" id="modeNote">Standard pricing. Founding pricing — for our first five clients, locked for a year — is one tap away.</span>
+        <span class="toggle-note" id="modeNote">Standard pricing. Founding pricing — for our first ten clients, locked for a year — is one tap away.</span>
+      </div>
+
+      <div class="founding-counter" id="foundingCounter">
+        <span class="fc-text">Founding spots remaining: <strong id="fcNumbers">10 out of 10</strong></span>
+        <span class="fc-sub">When they're gone, Founding pricing is gone.</span>
+        <span class="fc-slots" id="fcSlots" aria-hidden="true"></span>
       </div>
 
       <div class="pkg-grid">
@@ -878,9 +895,24 @@
   var modeFnd = document.getElementById('modeFnd');
   var modeNote = document.getElementById('modeNote');
   var NOTES = {
-    std: 'Standard pricing. Founding pricing — for our first five clients, locked for a year — is one tap away.',
-    fnd: 'Founding pricing — for our first five clients only, locked for a year, in exchange for honest feedback and, if we\u2019ve earned it, a testimonial.'
+    std: 'Standard pricing. Founding pricing — for our first ten clients, locked for a year — is one tap away.',
+    fnd: 'Founding pricing — for our first ten clients only, locked for a year, in exchange for honest feedback and, if we\u2019ve earned it, a testimonial.'
   };
+
+  /* Founding spots counter — real sign-ups only.
+     When a founding sale actually happens, raise FOUNDING_TAKEN by one. */
+  var FOUNDING_CAP = 10;
+  var FOUNDING_TAKEN = 0;
+  (function(){
+    var remaining = FOUNDING_CAP - FOUNDING_TAKEN;
+    document.getElementById('fcNumbers').textContent = remaining + ' out of ' + FOUNDING_CAP;
+    var slots = document.getElementById('fcSlots');
+    for (var i = 0; i < FOUNDING_CAP; i++){
+      var s = document.createElement('span');
+      s.className = 'fc-slot' + (i < FOUNDING_TAKEN ? ' taken' : '');
+      slots.appendChild(s);
+    }
+  })();
 
   function setMode(m){
     mode = m;
@@ -956,7 +988,7 @@
   function openCheckout(title, items, total){
     cTitle.textContent = title + ' — review & checkout';
     if (mode === 'fnd'){
-      cMode.innerHTML = '<strong>Founding pricing</strong> — locked for a year for our first five clients.';
+      cMode.innerHTML = '<strong>Founding pricing</strong> — locked for a year for our first ten clients.';
     } else {
       cMode.innerHTML = '<strong>Standard pricing</strong> — switch to Founding above and this total updates too.';
     }
