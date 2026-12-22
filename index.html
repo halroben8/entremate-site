@@ -193,6 +193,39 @@
   .extras-cards{display:grid;gap:18px}
   .extras-cards .card:hover{transform:none}
 
+  /* Customer web-app phone mockup */
+  .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;justify-content:center}
+  .phone{
+    width:min(300px,84vw);border-radius:46px;padding:12px;
+    background:linear-gradient(160deg,#1b2a4d,#050b1a);
+    border:1px solid var(--navy-line);
+    box-shadow:0 34px 60px rgba(2,6,18,.55);
+  }
+  .phone-screen{background:#fbf9f6;color:var(--ink);border-radius:36px;overflow:hidden;display:flex;flex-direction:column}
+  .phone-notch{width:110px;height:22px;background:#050b1a;border-radius:0 0 14px 14px;margin:0 auto}
+  .app-head{padding:14px 18px 4px}
+  .app-head .biz{font-weight:800;font-size:1.12rem}
+  .app-head .sub{color:var(--ink-muted);font-size:.8rem;margin-top:2px}
+  .loyal{margin:10px 14px 4px;background:linear-gradient(150deg,#13234a,#0a1b3d);color:#fff;border-radius:18px;padding:16px}
+  .loyal .lab{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .loyal .pts{font-size:1.7rem;font-weight:800;margin:2px 0}
+  .loyal .pts span{font-size:.85rem;font-weight:600;color:var(--orange-soft)}
+  .loyal .bar{height:8px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+  .loyal .bar i{display:block;height:100%;width:85%;background:linear-gradient(90deg,#ff8b3d,var(--orange));border-radius:99px}
+  .loyal .note{font-size:.78rem;color:var(--muted)}
+  .menu{padding:10px 14px 4px}
+  .menu h4{font-size:.8rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.07em;margin:4px 2px 6px}
+  .mi{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eee5d5}
+  .mi.first{border-top:none}
+  .mi .thumb{width:42px;height:42px;border-radius:12px;flex:none}
+  .mi .nm{font-weight:700;font-size:.92rem}
+  .mi .pr{color:var(--ink-muted);font-size:.82rem}
+  .mi .add{margin-left:auto;background:var(--orange);color:#fff;font-weight:700;font-size:.8rem;padding:7px 13px;border-radius:99px}
+  .apptabs{display:flex;border-top:1px solid #eee5d5;margin-top:8px}
+  .apptabs div{flex:1;text-align:center;padding:10px 0 14px;font-size:.76rem;font-weight:700;color:var(--ink-muted)}
+  .apptabs div.on{color:var(--orange)}
+  .phone-cap{color:var(--muted);font-size:.9rem;text-align:center;max-width:300px}
+
   /* Connects flows */
   .flows{display:grid;gap:16px;grid-template-columns:1fr 1fr}
   .flow{
@@ -386,10 +419,10 @@
     <div class="nav-links" id="navLinks">
       <a class="cta" href="#contact">Start a conversation</a>
       <a href="#apps">The apps</a>
+      <a href="#extras">Your website</a>
       <a href="#connects">How it connects</a>
       <a href="#pricing">Pricing</a>
       <a href="#downloads">Downloads</a>
-      <a href="#extras">Extras</a>
       <a href="#faq">FAQ</a>
     </div>
   </div>
@@ -520,6 +553,63 @@
       whenever you're ready — it switches on and starts working with the data
       you already have. Nothing to reinstall, nothing to re-enter.
     </p>
+  </section>
+
+  <section id="extras">
+    <h2>A website that works like an app</h2>
+    <p class="lead">
+      The five programs run your business behind the counter. This is the
+      part your customers see — and it comes from the same place.
+    </p>
+    <div class="split extras-layout">
+      <div class="phone-wrap">
+        <div class="phone" role="img" aria-label="Sample customer web app on a phone: a café's ordering screen with a loyalty points card">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="app-head">
+              <div class="biz">Maple Street Café</div>
+              <div class="sub">Order ahead · Pick up in store</div>
+            </div>
+            <div class="loyal">
+              <div class="lab">Your loyalty points</div>
+              <div class="pts">340 <span>points</span></div>
+              <div class="bar"><i></i></div>
+              <div class="note">60 points to go — your next coffee is on us.</div>
+            </div>
+            <div class="menu">
+              <h4>Popular right now</h4>
+              <div class="mi first"><div class="thumb" style="background:linear-gradient(140deg,#8a5a33,#5d3a1e)"></div><div><div class="nm">Coffee</div><div class="pr">$3.50</div></div><span class="add">Add</span></div>
+              <div class="mi"><div class="thumb" style="background:linear-gradient(140deg,#d9a441,#a8742c)"></div><div><div class="nm">Blueberry muffin</div><div class="pr">$3.25</div></div><span class="add">Add</span></div>
+              <div class="mi"><div class="thumb" style="background:linear-gradient(140deg,#5f7d4f,#3e5a33)"></div><div><div class="nm">Breakfast sandwich</div><div class="pr">$6.75</div></div><span class="add">Add</span></div>
+            </div>
+            <div class="apptabs"><div class="on">Order</div><div>Loyalty</div><div>Book</div><div>Account</div></div>
+          </div>
+        </div>
+        <p class="phone-cap">A sample of what your customers would see — your name, your menu, your points.</p>
+      </div>
+      <div class="extras-cards">
+        <div class="card">
+          <h3>Your website / web app</h3>
+          <div class="role">Ordering · Loyalty · Bookings</div>
+          <p>One site, built for you, that shapes itself to whatever phone
+          your customer is holding. They can browse what you sell, order
+          ahead, book an appointment, and collect loyalty points — and sign
+          in with Google or Facebook, so there's never a new password to
+          remember. Nothing to download: they tap, and they're in. And
+          because it's tied into your Entremate system, orders and bookings
+          land in your customer records and come off your stock — no copying
+          details out of emails. We build it, and while you're a customer,
+          we look after it for you.</p>
+        </div>
+        <div class="card">
+          <h3>Want your own app in the stores?</h3>
+          <div class="role">A standalone build</div>
+          <p>If you'd like your name in the App Store and Google Play, we
+          can build you a standalone app of your own. That's a separate
+          project — just ask and we'll talk it through.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="connects">
@@ -794,40 +884,6 @@
     </div>
   </section>
 
-  <section id="extras">
-    <h2>A website that works like an app</h2>
-    <p class="lead">
-      The five programs run your business behind the counter. This is the
-      part your customers see — and it comes from the same place.
-    </p>
-    <div class="split extras-layout">
-      <figure class="photo">
-        <img src="assets/photos/online-store.jpg" alt="Two shop owners packing online orders beside a rack of clothing" loading="lazy">
-      </figure>
-      <div class="extras-cards">
-        <div class="card">
-          <h3>Your website / web app</h3>
-          <div class="role">Ordering · Loyalty · Bookings</div>
-          <p>One site, built for you, that shapes itself to whatever phone
-          your customer is holding. They can browse what you sell, order
-          ahead, book an appointment, and collect loyalty points — and sign
-          in with Google or Facebook, so there's never a new password to
-          remember. Nothing to download: they tap, and they're in. And
-          because it's tied into your Entremate system, orders and bookings
-          land in your customer records and come off your stock — no copying
-          details out of emails. We build it, and while you're a customer,
-          we look after it for you.</p>
-        </div>
-        <div class="card">
-          <h3>Want your own app in the stores?</h3>
-          <div class="role">A standalone build</div>
-          <p>If you'd like your name in the App Store and Google Play, we
-          can build you a standalone app of your own. That's a separate
-          project — just ask and we'll talk it through.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="faq">
     <h2>Fair questions.</h2>
