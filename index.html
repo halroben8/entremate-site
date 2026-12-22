@@ -240,7 +240,8 @@
   }
   .flow:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(2,6,18,.45)}
   .flow .step{color:var(--muted);font-weight:600}
-  .flow .arrow{color:var(--orange);font-weight:800;margin:6px 0}
+  .flow .arrow{width:2px;height:24px;margin:9px 0 10px 3px;border-radius:2px;position:relative;background:linear-gradient(180deg,var(--orange),rgba(249,115,22,.25))}
+  .flow .arrow::after{content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--orange)}
   .flow h3{font-size:1.05rem}
   .flow p{color:var(--muted);font-size:.96rem;margin-top:6px}
 
@@ -633,14 +634,14 @@
       <div class="flows">
         <div class="flow">
           <div class="step">Staff clock in</div>
-          <div class="arrow">&darr;</div>
+          <div class="arrow"></div>
           <h3>The hours are in payroll</h3>
           <p>Your staff sign in with EM CrewConnect. Those hours are already in
           EM Books, ready for payroll. No timesheets to chase, no hours to re-enter.</p>
         </div>
         <div class="flow">
           <div class="step">You make a sale</div>
-          <div class="arrow">&darr;</div>
+          <div class="arrow"></div>
           <h3>It's in the books, and off your stock</h3>
           <p>A sale at EM POS is recorded in EM Books and taken off your count
           in EM Stockroom, in the same moment. Your books and your shelves agree,
@@ -648,7 +649,7 @@
         </div>
         <div class="flow">
           <div class="step">A customer books online</div>
-          <div class="arrow">&darr;</div>
+          <div class="arrow"></div>
           <h3>They're reminded, so they show up</h3>
           <p>A booking, reservation, or order-ahead from your website lands on
           that customer's record — and they get reminded automatically, so they
@@ -656,7 +657,7 @@
         </div>
         <div class="flow">
           <div class="step">Everything, all day</div>
-          <div class="arrow">&darr;</div>
+          <div class="arrow"></div>
           <h3>One view, in EM Manager</h3>
           <p>You close, check one dashboard from your phone — sales, hours,
           what's booked tomorrow — and go home. The business ran today. It
