@@ -225,6 +225,10 @@
   .apptabs div{flex:1;text-align:center;padding:10px 0 14px;font-size:.76rem;font-weight:700;color:var(--ink-muted)}
   .apptabs div.on{color:var(--orange)}
   .phone-cap{color:var(--muted);font-size:.9rem;text-align:center;max-width:300px}
+  .feat-list{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:10px}
+  .feat-list li{position:relative;padding-left:22px;color:var(--muted);font-size:.97rem;line-height:1.45}
+  .feat-list li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:3px;background:var(--orange)}
+  .feat-list strong{color:var(--text)}
 
   /* Connects flows */
   .flows{display:grid;gap:16px;grid-template-columns:1fr 1fr}
@@ -592,14 +596,16 @@
           <h3>Your website / web app</h3>
           <div class="role">Ordering · Loyalty · Bookings</div>
           <p>One site, built for you, that shapes itself to whatever phone
-          your customer is holding. They can browse what you sell, order
-          ahead, book an appointment, and collect loyalty points — and sign
-          in with Google or Facebook, so there's never a new password to
-          remember. Nothing to download: they tap, and they're in. And
-          because it's tied into your Entremate system, orders and bookings
-          land in your customer records and come off your stock — no copying
-          details out of emails. We build it, and while you're a customer,
-          we look after it for you.</p>
+          your customer is holding.</p>
+          <ul class="feat-list">
+            <li><strong>Order ahead</strong> — customers browse what you sell and order from their phone</li>
+            <li><strong>Loyalty points</strong> — they collect points with every visit, and come back for more</li>
+            <li><strong>Book appointments</strong> — bookings land straight in your records</li>
+            <li><strong>Easy sign-in</strong> — Google or Facebook, no new password to remember</li>
+            <li><strong>Nothing to download</strong> — they tap a link, and they're in</li>
+            <li><strong>Always in sync</strong> — orders come off your stock automatically, no copying details out of emails</li>
+          </ul>
+          <p>We build it — and while you're a customer, we look after it for you.</p>
         </div>
         <div class="card">
           <h3>Want your own app in the stores?</h3>
